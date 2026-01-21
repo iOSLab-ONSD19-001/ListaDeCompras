@@ -10,11 +10,9 @@ import SwiftUI
 struct NewCategorySheetView: View {
 	
 	@ObservedObject var viewModel: CategoryViewModel
-	
 	@Environment(\.dismiss) var dismiss
 	
 	@State var categoryName: String = ""
-	
 	@State var categoryColor: Color = .white
 	
 	var body: some View {
@@ -42,7 +40,7 @@ struct NewCategorySheetView: View {
 				}
 				
 				ToolbarItem(placement: .confirmationAction) {
-					Button {
+                    Button {
 						viewModel.createCategory(categoryName: categoryName, categoryColor: categoryColor)
 						dismiss()
 					} label: {

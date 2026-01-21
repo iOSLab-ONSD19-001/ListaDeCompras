@@ -17,6 +17,7 @@ class CategoryViewModel: ObservableObject {
 		fetchCategories()
 	}
 	
+    //MARK: - CREATE CATEGORY
 	func createCategory(categoryName: String, categoryColor: Color) {
 		
 		let newCategory = CategoryWrapper(name: categoryName, color: categoryColor.toHexString())
@@ -30,7 +31,8 @@ class CategoryViewModel: ObservableObject {
 			self.errorMessage = "Failed to create Category: \(error)"
 		}
 	}
-	
+    
+    //MARK: - FETCH CATEGORY
 	func fetchCategories() {
 		let result = DataController.shared.fetchCategories()
 		
@@ -42,6 +44,25 @@ class CategoryViewModel: ObservableObject {
 		}
 	}
 	
+    //MARK: - UPDATE PRODUCTS
+    func updateCategory(_ categoryToUpdate: CategoryEntity, updateName: String, updateCategoryColor: Color) {
+        
+        categoryToUpdate.name = updateName
+        categoryToUpdate.color = updateCategoryColor.toHexString()
+        
+        do {
+            try DataController.shared.viewContext.save()
+            if let index = categories.firstIndex(where: { $0 == categoryToUpdate }) {
+                categories[index] = categoryToUpdate
+            }
+            print("\(categoryToUpdate) editado com sucesso!")
+        } catch {
+            self.errorMessage = "Error update product: \(error)"
+        }
+    }
+    
+    
+    //MARK: - DELETE CATEGORY
 	func deleteCategory(_ categoryToDelete: CategoryEntity) {
 		
 		categories.removeAll { category in
@@ -59,7 +80,4 @@ class CategoryViewModel: ObservableObject {
 	}
 	
 }
-
-
-
 
